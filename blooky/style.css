@@ -18,3 +18,7 @@ body {
 }
 label {
 	font-size: 30px;
+}
+div {
+	display: inline-block;
+}

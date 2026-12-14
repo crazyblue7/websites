@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>foguete até a lua</title>
+    <style>
+        body {
+            background-color: #8888FF;
+        }
+        .pipe {
+            position: fixed;
+        }
+    </style>
+</head>
+<body>
+    <img src="polarbear.svg" width="100" id="flapper">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 180deg;" id="pipeU1">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 0deg;" id="pipeD1">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 180deg;" id="pipeU2">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 0deg;" id="pipeD2">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 180deg;" id="pipeU3">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 0deg;" id="pipeD3">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 180deg;" id="pipeU4">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 0deg;" id="pipeD4">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 180deg;" id="pipeU5">
+    <img class="pipe" src="pipe.svg" width="100" style="rotate: 0deg;" id="pipeD5">
+    <p id="pts" style="position:fixed; top: 50px; left: 500px; font-size: 50px; color: #FFF;">Points:</p>
+</body>
+<script>
+    function e(o) { return document.getElementById(o);}
+    function r(u,d) { return Math.random() *(u-d) + d;}
+    function ap(x,y,z) { return x-z < y && x+z > y; }
+
+    let pointse = e("pts");
+    let flapper = e("flapper");
+    let pipeU1 = e("pipeU1");
+    let pipeD1 = e("pipeD1");
+    let pipeU2 = e("pipeU2");
+    let pipeD2 = e("pipeD2");
+    let pipeU3 = e("pipeU3");
+    let pipeD3 = e("pipeD3");
+    let pipeU4 = e("pipeU4");
+    let pipeD4 = e("pipeD4");
+    let pipeU5 = e("pipeU5");
+    let pipeD5 = e("pipeD5");
+
+    let pos = 100;
+    let bpos = 300;
+    let p1posx = pos+bpos*1;
+    let p2posx = pos+bpos*2;
+    let p3posx = pos+bpos*3;
+    let p4posx = pos+bpos*4;
+    let p5posx = pos+bpos*5;
+
+    let p1posy = r(-600,-300);
+    let p2posy = r(-600,-300);
+    let p3posy = r(-600,-300);
+    let p4posy = r(-600,-300);
+    let p5posy = r(-600,-300);
+
+    let p1posx2 = 0;
+    let p2posx2 = 0;
+    let p3posx2 = 0;
+    let p4posx2 = 0;
+    let p5posx2 = 0;
+
+    // random stackoverflow thingy https://stackoverflow.com/a/40877241
+    let x,y,elt,topElt,rect;
+    
+    let points = 0;
+    let posy = 50;
+    let spd = 3;
+    let frame = 0;
+    
+    setInterval(function () {
+        pos -= spd;
+        p1posx = pos+bpos*1+p1posx2;
+        p2posx = pos+bpos*2+p2posx2;
+        p3posx = pos+bpos*3+p3posx2;
+        p4posx = pos+bpos*4+p4posx2;
+        p5posx = pos+bpos*5+p5posx2;
+
+        if (p1posx < -100) { p1posx2 += bpos*5; p1posy = r(-600,-300);}
+        if (p2posx < -100) { p2posx2 += bpos*5; p2posy = r(-600,-300);}
+        if (p3posx < -100) { p3posx2 += bpos*5; p3posy = r(-600,-300);}
+        if (p4posx < -100) { p4posx2 += bpos*5; p4posy = r(-600,-300);}
+        if (p5posx < -100) { p5posx2 += bpos*5; p5posy = r(-600,-300);}
+
+        if (ap(p1posx,0, spd/2)) { points++ }
+        if (ap(p2posx,0, spd/2)) { points++ }
+        if (ap(p3posx,0, spd/2)) { points++ }
+        if (ap(p4posx,0, spd/2)) { points++ }
+        if (ap(p5posx,0, spd/2)) { points++ }
+        
+        pipeU1.style.left = p1posx + "px";
+        pipeD1.style.left = p1posx + "px";
+        pipeU2.style.left = p2posx + "px";
+        pipeD2.style.left = p2posx + "px";
+        pipeU3.style.left = p3posx + "px";
+        pipeD3.style.left = p3posx + "px";
+        pipeU4.style.left = p4posx + "px";
+        pipeD4.style.left = p4posx + "px";
+        pipeU5.style.left = p5posx + "px";
+        pipeD5.style.left = p5posx + "px";
+        
+        pipeU1.style.top = p1posy + "px";
+        pipeU2.style.top = p2posy + "px";
+        pipeU3.style.top = p3posy + "px";
+        pipeU4.style.top = p4posy + "px";
+        pipeU5.style.top = p5posy + "px";
+        
+        pipeD1.style.top = (p1posy + 900) + "px";
+        pipeD2.style.top = (p2posy + 900) + "px";
+        pipeD3.style.top = (p3posy + 900) + "px";
+        pipeD4.style.top = (p4posy + 900) + "px";
+        pipeD5.style.top = (p5posy + 900) + "px";
+
+        flapper.style.top = posy + "px";
+        pointse.innerHTML = "Points: " + points;
+        
+
+        // random stackoverflow thingy https://stackoverflow.com/a/40877241
+        elt = flapper;
+        rect=elt.getBoundingClientRect();
+x=rect.left;
+y=rect.top;
+        topElt=document.elementFromPoint(x-elt.width/2.5,y);
+        if(!elt.isSameNode(topElt) && frame > 10) {
+            pos   =100;
+            points=0;
+            
+            let p1posx = pos+bpos*1;
+    let p2posx = pos+bpos*2;
+    let p3posx = pos+bpos*3;
+    let p4posx = pos+bpos*4;
+    let p5posx = pos+bpos*5;
+
+    let p1posy = r(-600,-300);
+    let p2posy = r(-600,-300);
+    let p3posy = r(-600,-300);
+    let p4posy = r(-600,-300);
+    let p5posy = r(-600,-300);
+
+    let p1posx2 = 0;
+    let p2posx2 = 0;
+    let p3posx2 = 0;
+    let p4posx2 = 0;
+    let p5posx2 = 0;
+        }
+        frame++;
+    }, 16);
+    
+</script>
+</html>
